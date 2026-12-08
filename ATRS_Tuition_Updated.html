@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ATRS TUITION — WBCHSE Class 12</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" />
+  <style>
+    :root {
+      --navy: #13294b;
+      --navy-dark: #0d1d38;
+      --gold: #c28a14;
+      --gold-soft: #f3e4bd;
+      --paper: #f6f7fb;
+      --card: #ffffff;
+      --ink: #141a29;
+      --muted: #515d73;
+      --line: #d9dfec;
+      --danger: #b3394f;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif { font-family: "Noto Serif Bengali", Georgia, serif; }
+
+    .login-layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .login-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    .brand-pane {
+      background: linear-gradient(155deg, var(--navy-dark), var(--navy) 65%, #1d3d70);
+      color: #ffffff;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    @media (min-width: 900px) {
+      .brand-pane {
+        padding: 56px 48px;
+        border-bottom: 0;
+        border-right: 4px solid var(--gold);
+      }
+    }
+
+    .form-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(19, 41, 75, 0.06);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 24px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .role-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .role-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--navy);
+    }
+
+    .field-label {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .field-textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-bar {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 12px 12px;
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 768px) {
+      .nav-bar { display: flex; }
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--gold-soft);
+      color: var(--navy);
+    }
+
+    /* Elevated professional floating bottom navigation dock */
+    .mobile-dock {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(14px, env(safe-area-inset-bottom, 14px));
+      z-index: 30;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 10px 28px rgba(19, 41, 75, 0.16);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-dock { display: none; }
+    }
+
+    .mobile-dock button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .mobile-dock button.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 16px 110px;
+    }
+
+    @media (min-width: 768px) {
+      .main-container { padding-bottom: 48px; }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .subject-chip {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .subject-chip.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .note-card { border-left: 4px solid var(--navy); }
+    .error-text { color: var(--danger); font-size: 14px; min-height: 20px; margin: 10px 0 4px; }
+    .muted { color: var(--muted); }
+    .stack { display: grid; gap: 14px; }
+
+    .fee-table { border-collapse:collapse; width:100%; min-width:800px; } .fee-table th,.fee-table td {border:1px solid var(--line);padding:8px;text-align:center;} .fee-toggle {display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;}
+    .grid-two {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;} .grid-two input {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;}
+    .empty-box {
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted);
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY_POSTS = "atrs_tuition_posts_bn_v2";
+      const STORAGE_KEY_NOTES = "atrs_tuition_subject_notes_v1";
+      const STORAGE_KEY_ROLE = "atrs_tuition_role_bn_v1";
+      const STORAGE_KEY_FEES = "atrs_tuition_student_fees_v1";
+      const MAX_FILES = 30;
+
+      const ACCOUNTS = {
+        teacher: { username: "teacher", password: "1234" },
+        student: { username: "tuition", password: "1234" },
+      };
+
+      const SUBJECTS = [
+        { id: "Bengali", label: "বাংলা" },
+        { id: "English", label: "ইংরেজি" },
+        { id: "Sanskrit", label: "সংস্কৃত" },
+        { id: "Political Science", label: "রাষ্ট্রবিজ্ঞান" },
+        { id: "Philosophy", label: "দর্শন" },
+        { id: "History", label: "ইতিহাস" },
+        { id: "Education", label: "শিক্ষাবিজ্ঞান" },
+      ];
+
+      const CURRICULUM = {
+        Bengali: {
+          chapters: [
+            "গল্প",
+            "কবিতা",
+            "নাটক",
+            "পূর্ণাঙ্গ সহায়ক গ্রন্থ",
+            "ভাষা",
+            "বাংলা শিল্প-সাহিত্য ও সংস্কৃতির ইতিহাস",
+          ],
+          book: "<strong>৪র্থ সেমিস্টার (WBCHSE বাংলা-ক পাঠ্যপুস্তক):</strong><br><strong>গল্প:</strong> হলুদ পোড়া – মানিক বন্দ্যোপাধ্যায়; হারুন সালেমের মাসি – মহাশ্বেতা দেবী<br><strong>কবিতা:</strong> প্রার্থনা – রবীন্দ্রনাথ ঠাকুর; তিমিরহননের গান – জীবনানন্দ দাশ; কেন এল না – সুভাষ মুখোপাধ্যায়<br><strong>নাটক:</strong> নানা রঙের দিন – অজিতেশ বন্দ্যোপাধ্যায়<br><strong>পূর্ণাঙ্গ সহায়ক গ্রন্থ:</strong> ডাকঘর – রবীন্দ্রনাথ ঠাকুর<br><strong>ভাষা ও সংস্কৃতির ইতিহাস:</strong> ভাষাবিজ্ঞান ও তার শাখা-প্রশাখা, ধ্বনিতত্ত্ব, শব্দার্থতত্ত্ব; বাংলা চিত্রকলা ও চলচ্চিত্রের ইতিহাস<br><em>তালিকাটি অনলাইন সিলেবাস থেকে নেওয়া — নিজের বইয়ের সূচিপত্রের সঙ্গে মিলিয়ে নিন।</em>",
+          notes: [],
+        },
+        English: {
+          chapters: ["Prose", "Verse", "Drama", "Grammar", "Writing Skills"],
+          book: "<strong>Textbook: A Realm – English B Selection (Prose, Poetry, Play), WBCHSE</strong><br><strong>4th Semester</strong><br><strong>Prose:</strong> Alice in Wonderland – 'Down the Rabbit Hole' (Lewis Carroll); Three Questions (Leo Tolstoy)<br><strong>Verse:</strong> Hawk Roosting (Ted Hughes); Sonnet 73: 'That time of year…' (William Shakespeare); The Greenhouse Effect (Carl Dennis)<br><strong>Play:</strong> Tara, Act II (Mahesh Dattani)<br><strong>3rd Semester</strong><br><strong>Prose:</strong> The Night Train at Deoli (Ruskin Bond); Strong Roots (A.P.J. Abdul Kalam); A Room of One's Own – 'Shakespeare's Sister' (Virginia Woolf)<br><strong>Verse:</strong> Our Casuarina Tree (Toru Dutt); Ulysses (Alfred Tennyson)<br><strong>Play:</strong> Tara, Act I (Mahesh Dattani)<br><em>First Edition (May 2024). Please check wbchse.wb.gov.in for any syllabus updates.</em>",
+          notes: [],
+        },
+        Sanskrit: {
+          chapters: ["গদ্যাংশ", "পদ্যাংশ", "নাট্যাংশ", "সংস্কৃত সাহিত্যের ইতিহাস", "ব্যাকরণ ও অনুবাদ"],
+          notes: [],
+        },
+        "Political Science": {
+          chapters: [
+            "আন্তর্জাতিক সম্পর্ক: ধারণা ও বিষয়বস্তু",
+            "আদর্শবাদী তত্ত্ব",
+            "বাস্তববাদী তত্ত্ব",
+            "মার্কসবাদী তত্ত্ব",
+            "সম্মিলিত জাতিপুঞ্জ ও জাতিসংঘ",
+          ],
+          notes: [
+            { n: 2, q: "‘International Relation’ কথাটি সর্বপ্রথম ব্যবহার করেন কে ?", a: "‘International Relation’ কথাটি সর্বপ্রথম ব্যবহার করেন প্রখ্যাত দার্শনিক জেরেমি বেন্থাম। তিনি ১৭৮৯ খ্রিস্টাব্দে প্রকাশিত তাঁর ‘Principle of Moral and Legislation’ রচনাটিতে এই কথাটি সর্বপ্রথম ব্যবহার করেন।" },
+            { n: 19, q: "আন্তর্জাতিক সম্পর্ককে স্বতন্ত্র বিষয় হিসেবে গণ্য করার পক্ষে দুটি যুক্তি দাও।", a: "<strong>পক্ষে যুক্তি :</strong> আন্তর্জাতিক সম্পর্ক একটি স্বতন্ত্র বিষয় কারণ—<ol><li>আন্তর্জাতিক সম্পর্কের একটি স্বতন্ত্র আলোচ্যসূচি দেখতে পাওয়া যায়, যা আন্তর্জাতিক সম্পর্ককে পৃথক শাস্ত্রের মর্যাদা দান করেছে।</li><li>আন্তর্জাতিক সম্পর্কের নিজস্ব বিশ্লেষণী ধারা ও দৃষ্টিভঙ্গি রয়েছে।</li></ol>" },
+            { n: 20, q: "আন্তর্জাতিক সম্পর্ককে স্বতন্ত্র বিষয় হিসেবে গণ্য করার বিপক্ষে দুটি যুক্তি দাও।", a: "<strong>বিপক্ষে যুক্তি :</strong> আন্তর্জাতিক সম্পর্ককে স্বতন্ত্র বিষয় হিসেবে গণ্য করার বিপক্ষে দুটি যুক্তি হল—<ol><li>পামার ও পারকিন্স-এর মতে আন্তর্জাতিক সম্পর্কের নিজস্ব কোন তাত্ত্বিক ভিত্তি নেই।</li><li><em>(দ্বিতীয় যুক্তিটি পরে যুক্ত হবে)</em></li></ol>" },
+            { n: 22, q: "‘Politics Among Nations’—গ্রন্থটি কার লেখা ? এটি কত খ্রিস্টাব্দে প্রকাশিত হয় ?", a: "‘Politics Among Nations’ গ্রন্থটি হ্যানস্ জে মরগেনথাউ-এর লেখা।<br>গ্রন্থটি ১৯৪৮ খ্রিস্টাব্দে প্রকাশিত হয়।" },
+            { n: 32, q: "কবে এবং কেন জাতিসংঘ প্রতিষ্ঠা করা হয় ?", a: "<strong>জাতিসংঘ প্রতিষ্ঠা :</strong> প্রথম বিশ্বযুদ্ধের সমাপ্তির পর ১৯২০ খ্রিস্টাব্দে চুক্তির মাধ্যমে জাতিসংঘ প্রতিষ্ঠিত হয়। এই সংগঠনটি প্রতিষ্ঠা করার প্রধান উদ্দেশ্যই ছিল ভবিষ্যতে আন্তর্জাতিক ক্ষেত্রে যুদ্ধের সম্ভাবনাকে প্রতিরোধ করা, শান্তিপূর্ণভাবে আন্তর্জাতিক বিরোধ নিষ্পত্তি করা এবং রাষ্ট্রগুলির মধ্যে সহযোগিতা বৃদ্ধি করা।" },
+            { n: 35, q: "কবে এবং কেন সম্মিলিত জাতিপুঞ্জ প্রতিষ্ঠিত হয় ?", a: "<strong>সম্মিলিত জাতিপুঞ্জের প্রতিষ্ঠা :</strong> দ্বিতীয় বিশ্বযুদ্ধের পর আন্তর্জাতিক শান্তি ও নিরাপত্তা রক্ষার উদ্দেশ্যে ১৯৪৫ খ্রিস্টাব্দের ২৪ অক্টোবর ৫১টি রাষ্ট্রকে সঙ্গে নিয়ে প্রতিষ্ঠিত হয় সম্মিলিত জাতিপুঞ্জ (UNO)।<br><strong>প্রতিষ্ঠার কারণ :</strong> দ্বিতীয় বিশ্বযুদ্ধের ধ্বংসাত্মক পরিণতির পর আন্তর্জাতিক শান্তি ও নিরাপত্তা বজায় রাখার জন্য এবং বিশ্বজনীন বিষয়ে দেশগুলির মধ্যে সহযোগিতা প্রতিষ্ঠা করার জন্য সম্মিলিত জাতিপুঞ্জ প্রতিষ্ঠা করা হয়।" },
+            { n: 49, q: "আন্তর্জাতিক সম্পর্কের বিষয়বস্তু কী ?", a: "<strong>আন্তর্জাতিক সম্পর্কের বিষয়বস্তু :</strong> আন্তর্জাতিক সম্পর্কের বিষয়বস্তু সময়ের সঙ্গে পরিবর্তনশীল। তবুও নিম্নলিখিত বিষয়গুলিকে এখানে উল্লেখ করা যায়—<ol><li>আন্তর্জাতিক রাজনীতির রূপরেখা এবং আন্তঃরাষ্ট্র সম্পর্ক,</li><li>জাতীয় স্বার্থ ও ক্ষমতা,</li><li>সন্ত্রাসবাদ,</li><li>নয়া সাম্রাজ্যবাদ ও ঔপনিবেশিকতা-বিরোধী আন্দোলন,</li><li>যুদ্ধ ও তার ব্যাপ্তি এবং শান্তি,</li><li>রাষ্ট্রগুলির পররাষ্ট্রনীতি,</li><li>আন্তর্জাতিক সংগঠনসমূহ ও আঞ্চলিক সংস্থাসমূহ,</li><li>আন্তর্জাতিক রাজনীতির শক্তির উত্থান-পতন ইত্যাদি।</li></ol>" },
+            { n: 61, q: "উড্রো উইলসন-এর চোদ্দো দফা প্রস্তাবের মধ্যে কয়েকটি প্রস্তাব উল্লেখ করো।", a: "মার্কিন রাষ্ট্রপতি উইলসনের চোদ্দো দফা প্রস্তাবের মধ্যে উল্লেখযোগ্য প্রস্তাবগুলি হল—<ol><li>সমস্তরকম গোপন কূটনীতির অবসান ঘটিয়ে প্রকাশ্য কূটনীতির সূচনা,</li><li>অস্ত্র নিয়ন্ত্রণ,</li><li>সমস্ত উপনিবেশ অঞ্চলের স্বাধীনতা,</li><li>বিশ্বশান্তি প্রতিষ্ঠার জন্য রাষ্ট্রের অভ্যন্তরে গণতান্ত্রিক পরিবেশ স্থাপন,</li><li>সমস্ত রাষ্ট্রগুলির প্রতিনিধিদের নিয়ে আন্তর্জাতিক সংগঠন প্রতিষ্ঠা করা ইত্যাদি।</li></ol>" },
+            { n: 62, q: "আদর্শবাদী তত্ত্বের কয়েকজন তাত্ত্বিকের নাম লেখো।", a: "<strong>আদর্শবাদের প্রধান তাত্ত্বিকগণ :</strong> আন্তর্জাতিক সম্পর্কের আদর্শবাদী তত্ত্বের প্রধান প্রবক্তা হলেন মার্কিন রাষ্ট্রপতি উড্রো উইলসন। উড্রো উইলসন ছাড়া আদর্শবাদী ভাবনার অন্যান্য প্রবক্তারা ছিলেন—নর্ম্যান অ্যাঞ্জেল, স্যার অ্যালফ্রেড জিমার্ন, বাটার ফিল্ড, বার্ট্রান্ড রাসেল প্রমুখ।" },
+            { n: 63, q: "আদর্শবাদী তত্ত্বের দুটি বৈশিষ্ট্য লেখো।", a: "আন্তর্জাতিক সম্পর্কে আদর্শবাদী তত্ত্বের বেশকিছু বৈশিষ্ট্য রয়েছে এর মধ্যে দুটি হল—<ol><li><strong>নৈতিকতার প্রতি গুরুত্ব :</strong> আদর্শবাদীগণ রাষ্ট্রগুলির পারস্পরিক সম্পর্ক নির্ধারণের ক্ষেত্রে নৈতিকতাকে গুরুত্ব দেন কারণ তাঁদের মতে নৈতিক আদর্শ যুদ্ধ পরিহার করে রাষ্ট্রগুলির মধ্যে সহযোগিতা স্থাপনে সাহায্য করে।</li><li><strong>গণতন্ত্রের প্রতি আস্থা :</strong> আদর্শবাদীদের মতে গণতান্ত্রিক মূল্যবোধ যুদ্ধ পরিহার করে যৌথ স্বার্থপূরণে উৎসাহিত করে তাই আদর্শবাদী তাত্ত্বিকরা বিশ্বশান্তি প্রতিষ্ঠায় গণতান্ত্রিক মূল্যবোধের প্রতি আস্থা রাখেন।</li></ol>" },
+            { n: 67, q: "কয়েকজন বাস্তববাদী তাত্ত্বিকের নাম উল্লেখ করো।", a: "<strong>বাস্তববাদের প্রধান প্রবক্তা :</strong> বাস্তববাদের সর্বাপেক্ষা শক্তিশালী প্রবক্তা হলেন মার্কিন রাষ্ট্রবিজ্ঞানী হ্যানস্ মরগেনথাউ। তিনি তাঁর ‘Politics Among Nation’ গ্রন্থে অভিজ্ঞতাবাদী দৃষ্টিকোণ থেকে বাস্তববাদকে ব্যাখ্যা করেছিলেন। এ ছাড়া সি এইচ কার, জর্জ কেন্নান, কুইন্সি রাইট, হেনরি কিসিংগার প্রমুখের হাত ধরে বাস্তববাদী তত্ত্বের বিকাশ ঘটে।" },
+            { n: 69, q: "বাস্তববাদী তত্ত্বের দুটি মুখ্য বৈশিষ্ট্য লেখো।", a: "বাস্তববাদী তত্ত্বের দুটি মুখ্য বৈশিষ্ট্য হল—<ol><li><strong>সামরিক ক্ষমতার উপর গুরুত্ব :</strong> রাষ্ট্রগুলির প্রধান দায়িত্ব হল সামরিক শক্তিকে ক্রমাগত বৃদ্ধি করা। কারণ সামরিক ক্ষমতা বৃদ্ধিই একটি রাষ্ট্রের মর্যাদা বৃদ্ধি ও জাতীয় স্বার্থ পূরণের প্রধান মানদণ্ড।</li><li><strong>ক্ষমতার ভারসাম্যে গুরুত্ব আরোপ :</strong> বাস্তববাদীরা যুদ্ধের পরিস্থিতি নিয়ন্ত্রণের জন্য শক্তির ভারসাম্য বা Balance of Power-এর উপর গুরুত্ব দেন। বাস্তববাদীদের মতে আন্তর্জাতিক ক্ষেত্রে স্থায়িত্ব বজায় রাখার প্রধানতম মাধ্যম হল ক্ষমতার ভারসাম্য।</li></ol>" },
+            { n: 70, q: "মরগেনথাউ বর্ণিত বাস্তববাদের মূল নীতি কটি এবং কী কী ?", a: "<strong>মরগেনথাউ বর্ণিত বাস্তববাদের মূল নীতি :</strong> সাবেকি বা রাজনৈতিক বাস্তববাদের প্রধান প্রবক্তা হ্যানস্ মরগেনথাউ ১৯৪৮ খ্রিস্টাব্দে প্রকাশিত তাঁর ‘পলিটিক্স অ্যামঙ্গ নেশনস্ : দ্য স্ট্রাগল ফর পাওয়ার অ্যান্ড পিস’ গ্রন্থে বাস্তববাদী তত্ত্বের <strong>ছয়টি</strong> মূল নীতির উল্লেখ করেছেন। এগুলি হল—<ol><li>রাজনীতি বস্তুগত নীতি দ্বারা পরিচালিত,</li><li>ক্ষমতা ও জাতীয় স্বার্থ পরস্পরের পরিপূরক,</li><li>জাতীয় স্বার্থের ধারণা পরিবর্তনশীল,</li><li>সর্বজনীন নৈতিক বিধির অনুপস্থিতি,</li><li>নৈতিক আকাঙ্ক্ষা সর্বজনীন নয় এবং</li><li>রাজনীতি শাস্ত্র অন্যান্য শাখা থেকে স্বতন্ত্র।</li></ol>" },
+            { n: 99, q: "মার্কসবাদীদের মতে রাষ্ট্র কী ?", a: "<strong>মার্কসবাদীদের মতে, রাষ্ট্র :</strong> মার্কসবাদী তাত্ত্বিকদের মতে, রাষ্ট্র হল শ্রেণিশোষণের যন্ত্র। তাঁদের মতে, রাষ্ট্র হল পুঁজিপতি শ্রেণির স্বার্থরক্ষার একটি হাতিয়ার। রাষ্ট্র কোনো নিরপেক্ষ সত্তা নয়। মার্কসবাদ আন্তর্জাতিক রাজনীতিকে শ্রেণিসংগ্রামের প্রেক্ষিতে বিশ্লেষণ করে বলেছে, আন্তর্জাতিক ক্ষেত্রে দু-ধরনের রাষ্ট্র বিদ্যমান। <ol><li>পুঁজিবাদী উন্নত দেশ এবং</li><li>দরিদ্র উন্নত দেশ।</li></ol>এখানে পুঁজিবাদী দেশগুলি অনুন্নত দেশগুলির উপর অর্থনৈতিকভাবে শোষণ চালায় এবং পুঁজিবাদী উৎপাদন ব্যবস্থার সম্প্রসারণ করে। <em>[HS Model Question ’24]</em>" },
+          ],
+        },
+        Philosophy: {
+          chapters: ["ভারতীয় দর্শন", "পাশ্চাত্য দর্শন", "তর্কবিদ্যা (যুক্তিবিজ্ঞান)", "নীতিবিদ্যা", "মনোবিদ্যা"],
+          notes: [],
+        },
+        History: {
+          chapters: ["আধুনিক বিশ্বের ইতিহাস", "ভারতের জাতীয় আন্দোলন", "স্বাধীনতা-উত্তর ভারত", "বিশ্বযুদ্ধ ও তার প্রভাব"],
+          notes: [],
+        },
+        Education: {
+          chapters: ["শিক্ষার ভিত্তি", "শিক্ষা মনোবিজ্ঞান", "শিক্ষায় পরিমাপ ও মূল্যায়ন", "ভারতীয় শিক্ষার ইতিহাস"],
+          notes: [],
+        },
+      };
+
+      const CLASSES = [
+        { id: "lang", subject: "বাংলা, ইংরেজি", days: "সোমবার ও শুক্রবার", time: "সকাল ৬:৩০ – ৮:৩০", match: [1, 5] },
+        { id: "humanities", subject: "দর্শন, রাষ্ট্রবিজ্ঞান, ইতিহাস", days: "রবিবার ও বৃহস্পতিবার", time: "সকাল ৭:০০ – ৯:০০", match: [0, 4] },
+        { id: "education", subject: "শিক্ষাবিজ্ঞান", days: "দিন এখনও ঠিক হয়নি", time: "সময় শীঘ্রই জানানো হবে", match: [] },
+        { id: "sanskrit", subject: "সংস্কৃত", days: "সোমবার ও শুক্রবার", time: "সকাল ৮:৪৫ – ১০:০০", match: [1, 5] },
+      ];
+
+      const EXAM_TIMELINE = [
+        { when: "১৩ জানুয়ারি ২০২৭", what: "অ্যাডমিট কার্ড" },
+        { when: "২২ জানুয়ারি – ১৩ ফেব্রুয়ারি ২০২৭", what: "প্র্যাকটিক্যাল ও প্রজেক্ট" },
+        { when: "ফেব্রুয়ারি–মার্চ ২০২৭", what: "৪র্থ সেমিস্টারের লিখিত পরীক্ষা (WBCHSE-এর চূড়ান্ত রুটিনের অপেক্ষায়)" },
+      ];
+
+      const NAV_ITEMS = [
+        { id: "schedule", label: "ক্লাসের সময়", short: "সময়সূচী", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
+        { id: "exam", label: "পরীক্ষার তারিখ", short: "পরীক্ষা", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
+        { id: "uploads", label: "শিক্ষকের আপলোড", short: "আপলোড", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>' },
+        { id: "notes", label: "বিষয় ও নোট", short: "নোট", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+        { id: "contact", label: "যোগাযোগ", short: "যোগাযোগ", icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' },
+      ];
+
+      function subjectLabel(id) {
+        const found = SUBJECTS.find((s) => s.id === id);
+        return found ? found.label : id;
+      }
+
+      function readStored(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch {}
+        return [];
+      }
+
+      function saveStored(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function readStoredRole() {
+        try {
+          const r = localStorage.getItem(STORAGE_KEY_ROLE);
+          return r === "teacher" || r === "student" ? r : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveStoredRole(role) {
+        try {
+          if (role) localStorage.setItem(STORAGE_KEY_ROLE, role);
+          else localStorage.removeItem(STORAGE_KEY_ROLE);
+        } catch {}
+      }
+
+      const state = {
+        role: readStoredRole(),
+        loginRole: "student",
+        section: "uploads",
+        uploadFilter: "ALL",
+        posts: readStored(STORAGE_KEY_POSTS),
+        subjectNotes: readStored(STORAGE_KEY_NOTES),
+        students: readStored(STORAGE_KEY_FEES),
+        activeSubject: "Political Science",
+        error: "",
+        message: "",
+        noteMessage: "",
+        confirmDeleteId: null,
+        copiedEmail: false,
+        previewFile: null,
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function logoSvg(sizePx) {
+        return `
+          <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 200 200" role="img" aria-label="ATRS Tuition Logo" style="flex-shrink:0;">
+            <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#c28a14" stroke-width="6" />
+            <circle cx="100" cy="100" r="84" fill="#13294b" />
+            <path d="M100 34 L146 54 L100 74 L54 54 Z" fill="#c28a14" />
+            <path d="M72 66 V84 Q100 98 128 84 V66 L100 78 Z" fill="#f3e4bd" />
+            <path d="M146 54 V78" stroke="#c28a14" stroke-width="3" />
+            <circle cx="146" cy="81" r="4" fill="#c28a14" />
+            <path d="M56 104 Q78 96 100 106 Q122 96 144 104 V138 Q122 130 100 140 Q78 130 56 138 Z" fill="#ffffff" />
+            <path d="M100 106 V140" stroke="#13294b" stroke-width="2" />
+            <text x="100" y="168" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#f3e4bd" letter-spacing="3">ATRS</text>
+          </svg>
+        `;
+      }
+
+      function kolkataWeekday() {
+        const now = new Date();
+        const short = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", weekday: "short" }).format(now);
+        const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const label = new Intl.DateTimeFormat("bn-BD", { timeZone: "Asia/Kolkata", weekday: "long" }).format(now);
+        return { day: map[short] ?? 0, label };
+      }
+
+      function formatWhen(iso) {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return new Intl.DateTimeFormat("bn-BD", {
+          timeZone: "Asia/Kolkata",
+          dateStyle: "medium",
+          timeStyle: "short",
+        }).format(d);
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || "");
+            const comma = res.indexOf(",");
+            resolve(comma >= 0 ? res.slice(comma + 1) : res);
+          };
+          reader.onerror = () => reject(new Error("read"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function base64ToBlob(mime, b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: mime || "application/octet-stream" });
+      }
+
+      function downloadBase64File(name, mime, b64) {
+        try {
+          const blob = base64ToBlob(mime, b64);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name || "download";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+        } catch {
+          const a = document.createElement("a");
+          a.href = `data:${mime || "application/octet-stream"};base64,${b64}`;
+          a.download = name || "download";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      }
+
+      function renderLogin() {
+        const root = document.getElementById("app");
+        root.innerHTML = `
+          <div class="login-layout">
+            <aside class="brand-pane">
+              <div>
+                ${logoSvg(88)}
+                <h1 class="font-serif" style="font-size:36px;margin:20px 0 6px;">ATRS TUITION</h1>
+                <p style="margin:0;color:#f3e4bd;">Instructor: Atunu Sarkar · WBCHSE Curriculum</p>
+                <p class="pill" style="margin-top:16px;">Class 12 · HS 2027</p>
+              </div>
+              <ul style="margin:24px 0 0;padding-left:18px;color:#f3e4bd;font-size:14px;display:grid;gap:8px;">
+                <li>Class schedule &amp; 4th Semester exam dates</li>
+                <li>7 WBCHSE subjects, chapters &amp; Q&amp;A notes</li>
+                <li>Teacher uploads synced directly to Student portal</li>
+              </ul>
+            </aside>
+            <main class="form-pane">
+              <form id="login-form" class="card login-box">
+                <h2 class="font-serif" style="margin:0;font-size:28px;color:var(--navy);">Sign In</h2>
+                <p class="muted" style="margin:4px 0 0;">Select your account type to continue.</p>
+                <div class="role-grid">
+                  <button type="button" class="role-btn ${state.loginRole === "student" ? "active" : ""}" data-role="student">
+                    <strong style="display:block;">Student</strong>
+                    <span class="muted" style="font-size:13px;">View notes &amp; download files</span>
+                  </button>
+                  <button type="button" class="role-btn ${state.loginRole === "teacher" ? "active" : ""}" data-role="teacher">
+                    <strong style="display:block;">Teacher</strong>
+                    <span class="muted" style="font-size:13px;">Upload files &amp; subject notes</span>
+                  </button>
+                </div>
+                <label class="field-label" for="login-user">Username</label>
+                <input id="login-user" class="field-input" autocomplete="username" placeholder="Enter username" required />
+                <label class="field-label" for="login-pass">Password</label>
+                <input id="login-pass" class="field-input" type="password" autocomplete="current-password" placeholder="Enter password" required />
+                <p class="error-text" role="alert">${escapeHtml(state.error)}</p>
+                <button type="submit" class="btn-primary" style="width:100%;">Sign In</button>
+              </form>
+            </main>
+          </div>
+        `;
+
+        root.querySelectorAll("[data-role]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.loginRole = btn.getAttribute("data-role");
+            state.error = "";
+            renderLogin();
+          });
+        });
+
+        document.getElementById("login-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = document.getElementById("login-user").value.trim();
+          const p = document.getElementById("login-pass").value;
+          const acc = ACCOUNTS[state.loginRole];
+          if (!acc || u !== acc.username || p !== acc.password) {
+            state.error = "Invalid username or password.";
+            renderLogin();
+            return;
+          }
+          state.role = state.loginRole;
+          saveStoredRole(state.role);
+          state.section = "uploads";
+          state.error = "";
+          render();
+        });
+      }
+
+      function renderScheduleSection() {
+        const { day, label } = kolkataWeekday();
+        const today = CLASSES.find((c) => c.match.includes(day));
+        const latest = state.posts.slice(0, 3);
+        return `
+          <div class="stack">
+            <header>
+              <h2 class="font-serif" style="margin:0;color:var(--navy);">ক্লাসের সময়</h2>
+              <p class="muted" style="margin:4px 0 0;">
+                ${today ? `আজ ${label} — ${today.subject}, ${today.time}।` : `আজ ${label}। আজকের কোনো ক্লাস নেই।`}
+              </p>
+            </header>
+            <div class="stack">
+              ${CLASSES.map((row) => {
+                const on = row.match.includes(day);
+                return `
+                  <div class="card" style="${on ? "border-color:var(--gold);background:var(--gold-soft);" : ""}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                      <strong style="color:var(--navy);">${escapeHtml(row.subject)}</strong>
+                      ${on ? '<span class="pill" style="background:var(--navy);color:#fff;">আজ</span>' : ""}
+                    </div>
+                    <p style="margin:6px 0 2px;">${escapeHtml(row.days)}</p>
+                    <p style="margin:0;font-weight:600;">${escapeHtml(row.time)}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <!-- পড়ার নিয়ম সূচি অংশটি বাদ দিয়ে ফাঁকা রাখা হয়েছে -->
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="color:var(--navy);">সর্বশেষ ফাইল</strong>
+                <button type="button" id="go-uploads" class="btn-outline" style="padding:6px 12px;">সব আপলোড</button>
+              </div>
+              ${
+                latest.length === 0
+                  ? '<p class="muted" style="margin:10px 0 0;">এখনও কোনো ফাইল নেই। শিক্ষক প্রকাশ করলে এখানে দেখা যাবে।</p>'
+                  : `<ul style="margin:10px 0 0;padding-left:18px;">${latest
+                      .map((p) => `<li><strong>${escapeHtml(subjectLabel(p.subject))}:</strong> ${escapeHtml(p.title)}</li>`)
+                      .join("")}</ul>`
+              }
+            </section>
+          </div>
+        `;
+      }
+
+      function renderExamSection() {
+        return `
+          <div class="stack">
+            <header>
+              <h2 class="font-serif" style="margin:0;color:var(--navy);">৪র্থ সেমিস্টার পরীক্ষা</h2>
+              <p class="muted" style="margin:4px 0 0;">HS 2027 · লিখিত পরীক্ষা WBCHSE-এর চূড়ান্ত রুটিনের অপেক্ষায়।</p>
+            </header>
+            <div class="stack">
+              ${EXAM_TIMELINE.map(
+                (item, idx) => `
+                  <div class="card" style="display:flex;align-items:flex-start;gap:14px;">
+                    <span style="width:32px;height:32px;border-radius:999px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">${idx + 1}</span>
+                    <div>
+                      <strong style="color:var(--navy);display:block;">${escapeHtml(item.what)}</strong>
+                      <span>${escapeHtml(item.when)}</span>
+                    </div>
+                  </div>
+                `
+              ).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderUploadsSection() {
+        const isTeacher = state.role === "teacher";
+        const filtered = state.uploadFilter === "ALL"
+          ? state.posts
+          : state.posts.filter((p) => p.subject === state.uploadFilter);
+
+        return `
+          <div class="stack">
+            <header>
+              <h2 class="font-serif" style="margin:0;color:var(--navy);">শিক্ষকের আপলোড</h2>
+              <p class="muted" style="margin:4px 0 0;">
+                ${
+                  isTeacher
+                    ? "এখানে একবারে সর্বোচ্চ ৩০টি ফাইল (যেকোনো সাইজের) ও লেখা প্রকাশ করলে ছাত্রছাত্রীদের পাতায় সরাসরি চলে যাবে।"
+                    : "শিক্ষক যা আপলোড করবেন, সেটা এখান থেকে ডাউনলোড বা প্রিভিউ করতে পারবেন।"
+                }
+              </p>
+            </header>
+
+            ${
+              isTeacher
+                ? `
+              <form id="publish-form" class="card stack">
+                <div>
+                  <label class="field-label" style="margin-top:0;" for="up-subject">বিষয়</label>
+                  <select id="up-subject" class="field-select">
+                    ${SUBJECTS.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.label)}</option>`).join("")}
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" style="margin-top:0;" for="up-title">শিরোনাম</label>
+                  <input id="up-title" class="field-input" placeholder="যেমন: রাষ্ট্রবিজ্ঞান নোট ১" />
+                </div>
+                <div>
+                  <label class="field-label" style="margin-top:0;" for="up-body">লেখা (ঐচ্ছিক)</label>
+                  <textarea id="up-body" class="field-textarea" placeholder="বাংলা বা ইংরেজিতে নোটের লেখা লিখুন"></textarea>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+                  <label class="btn-primary" style="cursor:pointer;">
+                    ফাইল বাছুন (সর্বোচ্চ ৩০টি)
+                    <input id="up-file" type="file" multiple style="display:none;" />
+                  </label>
+                  <span id="up-fname" class="muted" style="font-size:14px;">কোনো ফাইল বাছা হয়নি (যেকোনো MB/KB ফাইল চলবে)</span>
+                </div>
+                ${state.error ? `<p class="error-text" role="alert">${escapeHtml(state.error)}</p>` : ""}
+                ${state.message ? `<p style="color:var(--navy);font-weight:600;margin:0;">${escapeHtml(state.message)}</p>` : ""}
+                <button type="submit" class="btn-primary">প্রকাশ করুন</button>
+              </form>
+            `
+                : state.error
+                  ? `<p class="error-text" role="alert">${escapeHtml(state.error)}</p>`
+                  : ""
+            }
+
+            <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;">
+              <button type="button" class="subject-chip ${state.uploadFilter === "ALL" ? "active" : ""}" data-up-filter="ALL">সব বিষয়</button>
+              ${SUBJECTS
+                .map((s) => `<button type="button" class="subject-chip ${state.uploadFilter === s.id ? "active" : ""}" data-up-filter="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`)
+                .join("")}
+            </div>
+
+            <section class="stack">
+              <h3 style="margin:6px 0 0;color:var(--navy);">${isTeacher ? "যা ছাত্রছাত্রীরা দেখছে" : "ফাইল ও নোট"}</h3>
+              ${
+                filtered.length === 0
+                  ? '<div class="empty-box">এই বিষয়ে এখনও কিছু প্রকাশ হয়নি।</div>'
+                  : filtered
+                      .map((post) => {
+                        const files = Array.isArray(post.files) && post.files.length > 0
+                          ? post.files
+                          : post.fileName
+                            ? [{ fileName: post.fileName, fileMime: post.fileMime, fileData: post.fileData }]
+                            : [];
+                        return `
+                          <article class="card">
+                            <span class="pill">${escapeHtml(subjectLabel(post.subject))}</span>
+                            <h4 style="margin:8px 0 4px;font-size:18px;color:var(--navy);">${escapeHtml(post.title)}</h4>
+                            ${post.body ? `<p style="margin:6px 0;white-space:pre-wrap;">${escapeHtml(post.body)}</p>` : ""}
+                            <p class="muted" style="font-size:13px;margin:8px 0 0;">${escapeHtml(formatWhen(post.createdAt))}</p>
+                            ${
+                              files.length > 0
+                                ? `<div style="display:grid;gap:8px;margin-top:12px;">
+                                    ${files
+                                      .map(
+                                        (f, idx) => `
+                                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--paper);border-radius:10px;border:1px solid var(--line);">
+                                        <span style="flex:1;min-width:140px;font-size:14px;font-weight:600;word-break:break-all;">${escapeHtml(f.fileName)}</span>
+                                        <button type="button" class="btn-primary" style="padding:7px 12px;font-size:13px;" data-download="${escapeHtml(post.id)}" data-file-index="${idx}">Download</button>
+                                        <button type="button" class="btn-outline" style="padding:7px 12px;font-size:13px;" data-preview="${escapeHtml(post.id)}" data-file-index="${idx}">Preview</button>
+                                      </div>
+                                    `
+                                      )
+                                      .join("")}
+                                  </div>`
+                                : ""
+                            }
+                            ${
+                              isTeacher
+                                ? `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                                    ${
+                                      state.confirmDeleteId === post.id
+                                        ? `<button type="button" class="btn-danger" data-confirm-delete="${escapeHtml(post.id)}">নিশ্চিত মুছুন</button>
+                                           <button type="button" class="btn-outline" data-cancel-delete="1">বাতিল</button>`
+                                        : `<button type="button" class="btn-danger" data-delete="${escapeHtml(post.id)}">মুছুন</button>`
+                                    }
+                                  </div>`
+                                : ""
+                            }
+                          </article>
+                        `;
+                      })
+                      .join("")
+              }
+            </section>
+          </div>
+        `;
+      }
+
+      function renderNotesSection() {
+        const isTeacher = state.role === "teacher";
+        const study = CURRICULUM[state.activeSubject] || { chapters: [], notes: [] };
+        const customNotes = state.subjectNotes.filter((n) => n.subject === state.activeSubject);
+        const totalCount = (study.notes || []).length + customNotes.length;
+        const isEnglish = state.activeSubject === "English";
+
+        return `
+          <div class="stack">
+            <header>
+              <h2 class="font-serif" style="margin:0;color:var(--navy);">বিষয় ও নোট</h2>
+              <p class="muted" style="margin:4px 0 0;">
+                ${
+                  isTeacher
+                    ? "প্রতিটি বিষয়ের নিজস্ব পাতা থেকে সরাসরি বাংলা বা ইংরেজিতে প্রশ্নোত্তর ও নোট আপলোড করুন।"
+                    : "বিষয় বেছে নিন এবং অধ্যায় ও প্রশ্নোত্তর পড়ুন।"
+                }
+              </p>
+            </header>
+            <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;">
+              ${SUBJECTS
+                .map((s) => {
+                  const baseCount = (CURRICULUM[s.id]?.notes || []).length;
+                  const dynCount = state.subjectNotes.filter((n) => n.subject === s.id).length;
+                  const count = baseCount + dynCount;
+                  const on = s.id === state.activeSubject;
+                  return `<button type="button" class="subject-chip ${on ? "active" : ""}" data-subject="${escapeHtml(s.id)}">${escapeHtml(s.label)}${count > 0 ? ` · ${count}` : ""}</button>`;
+                })
+                .join("")}
+            </div>
+
+            ${
+              isTeacher
+                ? `
+              <form id="subject-note-form" class="card stack" style="border-top:4px solid var(--gold);">
+                <strong style="color:var(--navy);">+ ${escapeHtml(subjectLabel(state.activeSubject))} বিষয়ে নতুন নোট / প্রশ্নোত্তর যোগ করুন</strong>
+                <div>
+                  <label class="field-label" style="margin-top:0;" for="sn-q">${isEnglish ? "Question / Title (English)" : "প্রশ্ন বা শিরোনাম"}</label>
+                  <input id="sn-q" class="field-input" placeholder="${isEnglish ? "Write question or topic in English" : "প্রশ্ন বা শিরোনাম লিখুন"}" />
+                </div>
+                <div>
+                  <label class="field-label" style="margin-top:0;" for="sn-a">${isEnglish ? "Answer / Note (English)" : "উত্তর বা নোটের বিবরণ"}</label>
+                  <textarea id="sn-a" class="field-textarea" placeholder="${isEnglish ? "Write the full answer or note in English" : "সম্পূর্ণ উত্তর বা নোট এখানে লিখুন"}"></textarea>
+                </div>
+                ${state.noteMessage ? `<p style="color:var(--navy);font-weight:600;margin:0;">${escapeHtml(state.noteMessage)}</p>` : ""}
+                <button type="submit" class="btn-primary">নোট সেভ করুন</button>
+              </form>
+            `
+                : ""
+            }
+
+            ${
+              study.chapters.length > 0
+                ? `<section class="card"><strong style="color:var(--navy);">${isEnglish ? "Chapters" : "অধ্যায়"}</strong><ul style="margin:8px 0 0;padding-left:20px;">${study.chapters
+                    .map((ch) => `<li>${escapeHtml(ch)}</li>`)
+                    .join("")}</ul></section>`
+                : ""
+            }
+            ${
+              study.book
+                ? `<section class="card"><strong style="color:var(--navy);display:block;margin-bottom:6px;">${isEnglish ? "Textbook & Syllabus" : "পাঠ্যবই"}</strong><div>${study.book}</div></section>`
+                : ""
+            }
+            <section class="stack">
+              <h3 style="margin:4px 0 0;color:var(--navy);">${isEnglish ? `Notes & Q&A (${totalCount})` : `নোট ও প্রশ্নোত্তর (${totalCount})`}</h3>
+              ${
+                totalCount === 0
+                  ? `<div class="empty-box">${isEnglish ? "No Q&A notes added yet. Teacher uploads will appear here." : "এই বিষয়ে এখনও কোনো প্রশ্নোত্তর যোগ করা হয়নি। শিক্ষক নোট আপলোড করলে এখানে দেখা যাবে।"}</div>`
+                  : `
+                    ${customNotes
+                      .map(
+                        (note, idx) => `
+                      <article class="card note-card" style="border-left-color:var(--gold);">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                          <p style="margin:0;font-weight:700;color:var(--navy);">${isEnglish ? `Note ${idx + 1}` : `নতুন নোট ${idx + 1}`}: ${escapeHtml(note.q)}</p>
+                          <span class="pill">${isEnglish ? "Teacher Update" : "শিক্ষকের আপডেট"}</span>
+                        </div>
+                        <div style="margin-top:8px;white-space:pre-wrap;">
+                          <strong style="font-size:13px;color:var(--muted);display:block;">${isEnglish ? "Answer" : "উত্তর"}</strong>
+                          <div>${escapeHtml(note.a)}</div>
+                        </div>
+                        ${
+                          isTeacher
+                            ? `<div style="margin-top:10px;"><button type="button" class="btn-danger" data-delete-note="${escapeHtml(note.id)}">নোট মুছুন</button></div>`
+                            : ""
+                        }
+                      </article>
+                    `
+                      )
+                      .join("")}
+                    ${(study.notes || [])
+                      .map(
+                        (note) => `
+                      <article class="card note-card">
+                        <p style="margin:0;font-weight:700;color:var(--navy);">প্রশ্ন ${note.n}: ${escapeHtml(note.q)}</p>
+                        <div style="margin-top:8px;">
+                          <strong style="font-size:13px;color:var(--muted);display:block;">উত্তর</strong>
+                          <div>${note.a}</div>
+                        </div>
+                      </article>
+                    `
+                      )
+                      .join("")}
+                  `
+              }
+            </section>
+          </div>
+        `;
+      }
+
+      function renderContactSection() {
+        return `
+          <div class="stack">
+            <header>
+              <h2 class="font-serif" style="margin:0;color:var(--navy);">যোগাযোগ</h2>
+              <p class="muted" style="margin:4px 0 0;">ক্লাস, নোট বা সন্দেহ নিয়ে সরাসরি যোগাযোগ করুন।</p>
+            </header>
+            <div class="card stack">
+              <div>
+                <strong style="color:var(--navy);display:block;font-size:14px;">ঠিকানা</strong>
+                <span>VILL+PO – BARHRA, PS – KANKARTALA, BLOCK – KHAYRASOL, DIST – BIRBHUM, PIN – 731125</span>
+              </div>
+              <a href="tel:+919749148706" class="btn-primary">কল করুন · 9749148706</a>
+              <a href="https://wa.me/919749148706" target="_blank" rel="noopener noreferrer" class="btn-primary" style="background:#128c7e;">WhatsApp-এ সরাসরি মেসেজ করুন</a>
+              <a href="mailto:atunusarkar@tuition.com?subject=ATRS%20Tuition%20Inquiry" class="btn-outline">ইমেইল পাঠান · atunusarkar@tuition.com</a>
+              <button type="button" id="copy-email-btn" class="btn-outline" style="border-style:dashed;">
+                ${state.copiedEmail ? "ইমেইল কপি হয়েছে: atunusarkar@tuition.com" : "ইমেইল ঠিকানা কপি করুন"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPreviewModal() {
+        if (!state.previewFile) return "";
+        const { name, mime, b64 } = state.previewFile;
+        const dataUrl = `data:${mime};base64,${b64}`;
+        let viewer = `<p class="muted">এই ফাইলটি সরাসরি প্রিভিউ করা যাচ্ছে না। নিচের Download বাটনে ক্লিক করে নামিয়ে নিন।</p>`;
+        if (mime.startsWith("image/")) {
+          viewer = `<img src="${dataUrl}" alt="${escapeHtml(name)}" style="max-width:100%;max-height:60vh;border-radius:8px;display:block;margin:0 auto;" />`;
+        } else if (mime === "application/pdf") {
+          viewer = `<iframe src="${dataUrl}" title="${escapeHtml(name)}" style="width:100%;height:60vh;border:1px solid var(--line);border-radius:8px;"></iframe>`;
+        } else if (mime.startsWith("text/")) {
+          let decoded = "";
+          try { decoded = atob(b64); } catch {}
+          viewer = `<pre style="max-height:60vh;overflow:auto;background:var(--paper);padding:12px;border-radius:8px;white-space:pre-wrap;">${escapeHtml(decoded)}</pre>`;
+        }
+        return `
+          <div style="position:fixed;inset:0;z-index:50;background:rgba(13,29,56,0.65);display:flex;align-items:center;justify-content:center;padding:16px;">
+            <div class="card" style="width:min(720px,100%);max-height:90vh;overflow:auto;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                <strong style="color:var(--navy);word-break:break-all;">${escapeHtml(name)}</strong>
+                <button type="button" id="close-preview-btn" class="btn-outline" style="padding:6px 12px;">বন্ধ করুন</button>
+              </div>
+              ${viewer}
+              <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                <button type="button" id="modal-download-btn" class="btn-primary">Download File</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFeesSection() {
+        const months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+        return `<section class="card stack"><h2>স্টুডেন্ট তালিকা ও মাসিক ফি</h2><p class="muted">প্রতি মাসের ফি ₹২০০। এখানে শিক্ষকের লগইন থেকেই ছাত্র যোগ এবং পেমেন্ট চিহ্নিত করুন।</p>
+          <form id="student-add-form" class="stack"><div class="grid-two"><label>ছাত্রের নাম<input name="name" required placeholder="ছাত্রের নাম"></label><label>বাবার নাম<input name="father" required placeholder="বাবার নাম"></label><label>মোবাইল নম্বর<input name="phone" required inputmode="tel" maxlength="15" placeholder="মোবাইল নম্বর"></label></div><button class="btn-primary" type="submit">স্টুডেন্ট যোগ করুন</button></form></section>
+          <section class="stack">${state.students.length?state.students.map(st=>`<article class="card stack"><div><h3>${escapeHtml(st.name)}</h3><p>বাবা: ${escapeHtml(st.father)} · মোবাইল: ${escapeHtml(st.phone)}</p><p><strong>মাসিক ফি: ₹২০০</strong></p></div><div style="overflow-x:auto"><table class="fee-table"><thead><tr>${months.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody><tr>${months.map((m,i)=>`<td><label class="fee-toggle"><input type="checkbox" data-fee-student="${st.id}" data-fee-month="${i}" ${st.paid?.[i]?'checked':''}><span>${st.paid?.[i]?'Paid':'বাকি'}</span></label></td>`).join('')}</tr></tbody></table></div><p>পরিশোধ: ₹${(st.paid||[]).filter(Boolean).length*200} · বাকি: ₹${(12-(st.paid||[]).filter(Boolean).length)*200}</p><button class="btn-outline" data-student-delete="${st.id}">স্টুডেন্ট মুছুন</button></article>`).join(''):`<div class="empty-box">এখনও কোনো স্টুডেন্ট যোগ করা হয়নি। উপরের ফর্ম থেকে যোগ করুন।</div>`}</section>`;
+      }
+
+      function renderShell() {
+        const root = document.getElementById("app");
+        let content = "";
+        if (state.section === "fees" && state.role === "teacher") content = renderFeesSection();
+        else if (state.section === "schedule") content = renderScheduleSection();
+        else if (state.section === "exam") content = renderExamSection();
+        else if (state.section === "uploads") content = renderUploadsSection();
+        else if (state.section === "notes") content = renderNotesSection();
+        else if (state.section === "contact") content = renderContactSection();
+
+        root.innerHTML = `
+          <header class="app-header">
+            <div class="header-inner">
+              ${logoSvg(44)}
+              <div style="flex:1;min-width:0;">
+                <div class="font-serif" style="font-size:19px;font-weight:700;">ATRS TUITION</div>
+                <div style="font-size:13px;color:#f3e4bd;">Class 12 · WBCHSE</div>
+              </div>
+              <span class="pill">${state.role === "teacher" ? "Teacher" : "Student"}</span>
+              <button type="button" id="logout-btn" class="btn-outline" style="color:#fff;border-color:#f3e4bd;">Log Out</button>
+            </div>
+            <nav class="nav-bar" aria-label="মূল মেনু">
+              ${(state.role === "teacher" ? [...NAV_ITEMS, {id:"fees",label:"স্টুডেন্ট ও ফি",short:"ফি",icon:"<span>৳</span>"}] : NAV_ITEMS).map(
+                (item) => `
+                  <button type="button" class="nav-btn ${state.section === item.id ? "active" : ""}" data-nav="${item.id}">
+                    ${item.icon}
+                    <span>${item.label}</span>
+                    ${item.id === "uploads" && state.posts.length > 0 ? `<span class="pill" style="padding:1px 8px;font-size:12px;">${state.posts.length}</span>` : ""}
+                  </button>
+                `
+              ).join("")}
+            </nav>
+          </header>
+          <main class="main-container">${content}</main>
+          <nav class="mobile-dock" aria-label="মূল মেনু">
+            ${(state.role === "teacher" ? [...NAV_ITEMS, {id:"fees",label:"স্টুডেন্ট ও ফি",short:"ফি",icon:"<span>৳</span>"}] : NAV_ITEMS).map(
+              (item) => `
+                <button type="button" class="${state.section === item.id ? "active" : ""}" data-nav="${item.id}">
+                  ${item.icon}
+                  <span>${item.short}</span>
+                </button>
+              `
+            ).join("")}
+          </nav>
+          ${renderPreviewModal()}
+        `;
+
+        const studentForm = root.querySelector("#student-add-form");
+        if (studentForm) studentForm.addEventListener("submit", (e) => { e.preventDefault(); const fd=new FormData(studentForm); const student={id:Date.now().toString(),name:fd.get("name").trim(),father:fd.get("father").trim(),phone:fd.get("phone").trim(),paid:Array(12).fill(false)}; if(!student.name||!student.father||!student.phone)return; state.students.push(student);saveStored(STORAGE_KEY_FEES,state.students);render(); });
+        root.querySelectorAll("[data-fee-student]").forEach(el=>el.addEventListener("change",()=>{const st=state.students.find(x=>x.id===el.dataset.feeStudent);if(st){st.paid=st.paid||Array(12).fill(false);st.paid[Number(el.dataset.feeMonth)]=el.checked;saveStored(STORAGE_KEY_FEES,state.students);render();}}));
+        root.querySelectorAll("[data-student-delete]").forEach(btn=>btn.addEventListener("click",()=>{if(confirm("এই স্টুডেন্টের রেকর্ড মুছবেন?")){state.students=state.students.filter(x=>x.id!==btn.dataset.studentDelete);saveStored(STORAGE_KEY_FEES,state.students);render();}}));
+        root.querySelectorAll("[data-nav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.section = btn.getAttribute("data-nav");
+            state.error = "";
+            state.message = "";
+            state.noteMessage = "";
+            render();
+          });
+        });
+
+        document.getElementById("logout-btn").addEventListener("click", () => {
+          state.role = null;
+          state.previewFile = null;
+          saveStoredRole(null);
+          state.error = "";
+          state.message = "";
+          render();
+        });
+
+        const closePreview = document.getElementById("close-preview-btn");
+        if (closePreview) {
+          closePreview.addEventListener("click", () => {
+            state.previewFile = null;
+            render();
+          });
+        }
+
+        const modalDownload = document.getElementById("modal-download-btn");
+        if (modalDownload && state.previewFile) {
+          modalDownload.addEventListener("click", () => {
+            downloadBase64File(state.previewFile.name, state.previewFile.mime, state.previewFile.b64);
+          });
+        }
+
+        const goUploads = document.getElementById("go-uploads");
+        if (goUploads) {
+          goUploads.addEventListener("click", () => {
+            state.section = "uploads";
+            render();
+          });
+        }
+
+        const copyBtn = document.getElementById("copy-email-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const email = "atunusarkar@tuition.com";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).catch(() => {});
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = email;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch {}
+              ta.remove();
+            }
+            state.copiedEmail = true;
+            render();
+          });
+        }
+
+        root.querySelectorAll("[data-up-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.uploadFilter = btn.getAttribute("data-up-filter");
+            render();
+          });
+        });
+
+        const fileInput = document.getElementById("up-file");
+        if (fileInput) {
+          fileInput.addEventListener("change", () => {
+            const list = fileInput.files ? Array.from(fileInput.files) : [];
+            if (list.length > MAX_FILES) {
+              document.getElementById("up-fname").textContent = `সর্বোচ্চ ${MAX_FILES}টি ফাইল বাছা যাবে (${list.length}টি বাছা হয়েছে)।`;
+            } else if (list.length > 0) {
+              document.getElementById("up-fname").textContent = `${list.length}টি ফাইল বাছা হয়েছে`;
+            } else {
+              document.getElementById("up-fname").textContent = "কোনো ফাইল বাছা হয়নি (যেকোনো MB/KB ফাইল চলবে)";
+            }
+          });
+        }
+
+        const pubForm = document.getElementById("publish-form");
+        if (pubForm) {
+          pubForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            state.error = "";
+            state.message = "";
+            const subject = document.getElementById("up-subject").value;
+            const title = document.getElementById("up-title").value.trim();
+            const body = document.getElementById("up-body").value.trim();
+            const selectedFiles = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+            if (selectedFiles.length > MAX_FILES) {
+              state.error = `একবারে সর্বোচ্চ ${MAX_FILES}টি ফাইল আপলোড করা যাবে।`;
+              render();
+              return;
+            }
+            if (!title || (!body && selectedFiles.length === 0)) {
+              state.error = "শিরোনাম দিন, আর লেখা অথবা অন্তত একটি ফাইল দিন।";
+              render();
+              return;
+            }
+            const filesPayload = [];
+            for (const f of selectedFiles) {
+              filesPayload.push({
+                fileName: f.name,
+                fileMime: f.type || "application/octet-stream",
+                fileData: await fileToBase64(f),
+              });
+            }
+            const post = {
+              id: "post-" + Date.now(),
+              subject,
+              title,
+              body,
+              files: filesPayload,
+              createdAt: new Date().toISOString(),
+            };
+            state.posts.unshift(post);
+            const saved = saveStored(STORAGE_KEY_POSTS, state.posts);
+            state.message = saved
+              ? "প্রকাশিত হয়েছে। ছাত্রছাত্রীরা এখন সব ফাইল দেখতে ও ডাউনলোড করতে পারবে।"
+              : "প্রকাশিত হয়েছে (বড় ফাইল হওয়ায় ব্রাউজার রিফ্রেশের আগে পর্যন্ত দেখা যাবে)।";
+            render();
+          });
+        }
+
+        const snForm = document.getElementById("subject-note-form");
+        if (snForm) {
+          snForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const q = document.getElementById("sn-q").value.trim();
+            const a = document.getElementById("sn-a").value.trim();
+            if (!q || !a) {
+              state.noteMessage = "প্রশ্ন এবং উত্তর দুটোই লিখুন।";
+              render();
+              return;
+            }
+            state.subjectNotes.unshift({
+              id: "note-" + Date.now(),
+              subject: state.activeSubject,
+              q,
+              a,
+              createdAt: new Date().toISOString(),
+            });
+            saveStored(STORAGE_KEY_NOTES, state.subjectNotes);
+            state.noteMessage = `${subjectLabel(state.activeSubject)} বিষয়ের নোট সেভ হয়েছে।`;
+            render();
+          });
+        }
+
+        root.querySelectorAll("[data-delete-note]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-delete-note");
+            state.subjectNotes = state.subjectNotes.filter((n) => n.id !== id);
+            saveStored(STORAGE_KEY_NOTES, state.subjectNotes);
+            render();
+          });
+        });
+
+        root.querySelectorAll("[data-download]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-download");
+            const idx = Number(btn.getAttribute("data-file-index") || "0");
+            const post = state.posts.find((p) => p.id === id);
+            const files = post && Array.isArray(post.files) && post.files.length > 0
+              ? post.files
+              : post && post.fileName
+                ? [{ fileName: post.fileName, fileMime: post.fileMime, fileData: post.fileData }]
+                : [];
+            const f = files[idx];
+            if (f && f.fileData) {
+              downloadBase64File(f.fileName, f.fileMime, f.fileData);
+            } else {
+              state.error = "ফাইল ডেটা পাওয়া যায়নি।";
+              render();
+            }
+          });
+        });
+
+        root.querySelectorAll("[data-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-preview");
+            const idx = Number(btn.getAttribute("data-file-index") || "0");
+            const post = state.posts.find((p) => p.id === id);
+            const files = post && Array.isArray(post.files) && post.files.length > 0
+              ? post.files
+              : post && post.fileName
+                ? [{ fileName: post.fileName, fileMime: post.fileMime, fileData: post.fileData }]
+                : [];
+            const f = files[idx];
+            if (f && f.fileData) {
+              state.previewFile = { name: f.fileName, mime: f.fileMime || "application/octet-stream", b64: f.fileData };
+              render();
+            }
+          });
+        });
+
+        root.querySelectorAll("[data-delete]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.confirmDeleteId = btn.getAttribute("data-delete");
+            render();
+          });
+        });
+
+        root.querySelectorAll("[data-cancel-delete]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.confirmDeleteId = null;
+            render();
+          });
+        });
+
+        root.querySelectorAll("[data-confirm-delete]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-confirm-delete");
+            state.posts = state.posts.filter((p) => p.id !== id);
+            saveStored(STORAGE_KEY_POSTS, state.posts);
+            state.confirmDeleteId = null;
+            render();
+          });
+        });
+
+        root.querySelectorAll("[data-subject]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeSubject = btn.getAttribute("data-subject");
+            state.noteMessage = "";
+            render();
+          });
+        });
+      }
+
+      function render() {
+        if (!state.role) renderLogin();
+        else renderShell();
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
